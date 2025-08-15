@@ -3,7 +3,8 @@
  */
 package org.example;
 
-import java_cup.runtime.*;
+import java.io.FileReader;
+import java_cup.runtime.Scanner;
 
 public class App {
   public String getGreeting() {
@@ -12,7 +13,18 @@ public class App {
 
   public static void main(String[] args) {
     parser parser = new parser();
-    var syntax_tree = parser.parse();
+    try {
+
+      FileReader file = new FileReader(args[0]);
+      Scanner scanner = new Yylex(file);
+      IzrazParser parser = new IzrazParser(scanner);
+      Symbol syntax_tree = parser.parse();
+      System.out.println(syntax_tree.value);
+
+    } catch (Exception e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
 
     System.out.println(new App().getGreeting());
   }
