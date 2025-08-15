@@ -3,29 +3,27 @@
  */
 package org.example;
 
-import java.io.FileReader;
-import java_cup.runtime.Scanner;
+// import java.io.FileReader;
+// import java_cup.runtime.*;
 
 public class App {
-  public String getGreeting() {
-    return "Hello World!";
-  }
 
   public static void main(String[] args) {
-    parser parser = new parser();
-    try {
-
-      FileReader file = new FileReader(args[0]);
-      Scanner scanner = new Yylex(file);
-      IzrazParser parser = new IzrazParser(scanner);
-      Symbol syntax_tree = parser.parse();
-      System.out.println(syntax_tree.value);
-
-    } catch (Exception e) {
-      // TODO Auto-generated catch block
-      e.printStackTrace();
-    }
-
-    System.out.println(new App().getGreeting());
+    System.out.println("Hello");
   }
+
+  // public static void main(String[] args) {
+  // try {
+  // FileReader file = new FileReader(args[0]);
+  // Scanner scanner = new Yylex(file);
+  // Parser parser = new Parser(scanner);
+  // Symbol syntax_tree = parser.parse();
+  // System.out.println(syntax_tree.value);
+  //
+  // } catch (Exception e) {
+  // e.printStackTrace();
+  // }
+  //
+  // System.out.println(new App().getGreeting());
+  // }
 }

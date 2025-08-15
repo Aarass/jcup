@@ -1,7 +1,5 @@
 package org.example;
 
-import java_cup.runtime.*;
-
 terminal PROGRAM, END, LEFTCRLBRAC, RIGHTCRLBRAC, ID, COLON, SEMICOLON, INT, FLOAT, CHAR, LEFTPAR, RIGHTPAR, ARROW, ASSIGN, CONST, COMMA;
 
 nonterminal Program, Block, Declarations, Declaration, VariableDeclaration, Type, FunctionDeclaration, Parameters, Parameter, Statements, Assignment, Expression, FunctionCall, ArgumentsList;

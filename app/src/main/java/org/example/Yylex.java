@@ -4,6 +4,8 @@
 
 package org.example;
 
+import java_cup.runtime.*;
+
 
 @SuppressWarnings("fallthrough")
 class Yylex implements java_cup.runtime.Scanner {
@@ -295,13 +297,13 @@ class Yylex implements java_cup.runtime.Scanner {
 
   /* user code: */
   private KWTable table;
-  public Yytoken getKeyword() {
+  public Symbol getKeyword() {
       String text = yytext();
       int sym = this.table.find(text);
 
       System.out.println(text + sym); 
 
-      return new Yytoken(sym, text, yyline, yycolumn);
+      return new Symbol(sym, text, yyline, yycolumn);
   }
 
 
@@ -725,7 +727,7 @@ class Yylex implements java_cup.runtime.Scanner {
       if (zzInput == YYEOF && zzStartRead == zzCurrentPos) {
         zzAtEOF = true;
             zzDoEOF();
-          { return new Yytoken(sym.EOF, null, yyline, yycolumn);
+          { return new Symbol(sym.EOF, null, yyline, yycolumn);
  }
       }
       else {
@@ -741,23 +743,23 @@ class Yylex implements java_cup.runtime.Scanner {
           // fall through
           case 17: break;
           case 3:
-            { return new Yytoken(sym.PLUS, yytext(), yyline, yycolumn);
+            { return new Symbol(sym.PLUS, yytext(), yyline, yycolumn);
             }
           // fall through
           case 18: break;
           case 4:
-            { return new Yytoken(sym.COMMA, yytext(), yyline, yycolumn);
+            { return new Symbol(sym.COMMA, yytext(), yyline, yycolumn);
             }
           // fall through
           case 19: break;
           case 5:
-            { return new Yytoken(sym.MINUS, yytext(), yyline, yycolumn);
+            { return new Symbol(sym.MINUS, yytext(), yyline, yycolumn);
             }
           // fall through
           case 20: break;
           case 6:
             { System.out.println("Int const"+ yytext()); 
-  Yytoken token = new Yytoken(sym.CONST, yytext(), yyline, yycolumn);
+  Symbol token = new Symbol(sym.CONST, yytext(), yyline, yycolumn);
   // token.value = {
   //   tip: int,
   //   value: parse
@@ -767,7 +769,7 @@ class Yylex implements java_cup.runtime.Scanner {
           // fall through
           case 21: break;
           case 7:
-            { return new Yytoken(sym.SEMICOLON, yytext(), yyline, yycolumn);
+            { return new Symbol(sym.SEMICOLON, yytext(), yyline, yycolumn);
             }
           // fall through
           case 22: break;
@@ -777,17 +779,17 @@ class Yylex implements java_cup.runtime.Scanner {
           // fall through
           case 23: break;
           case 9:
-            { return new Yytoken(sym.LEFTBRA, yytext(), yyline, yycolumn);
+            { return new Symbol(sym.LEFTBRA, yytext(), yyline, yycolumn);
             }
           // fall through
           case 24: break;
           case 10:
-            { return new Yytoken(sym.RIGHTBRA, yytext(), yyline, yycolumn);
+            { return new Symbol(sym.RIGHTBRA, yytext(), yyline, yycolumn);
             }
           // fall through
           case 25: break;
           case 11:
-            { return new Yytoken(sym.ASSIGN, yytext(), yyline, yycolumn);
+            { return new Symbol(sym.ASSIGN, yytext(), yyline, yycolumn);
             }
           // fall through
           case 26: break;
@@ -801,7 +803,7 @@ class Yylex implements java_cup.runtime.Scanner {
           case 27: break;
           case 13:
             { System.out.println("Float const"+ yytext()); 
-  Yytoken token = new Yytoken(sym.CONST, yytext(), yyline, yycolumn);
+  Symbol token = new Symbol(sym.CONST, yytext(), yyline, yycolumn);
   // token.value = {
   //   tip: float,
   //   value: parse
@@ -820,7 +822,7 @@ class Yylex implements java_cup.runtime.Scanner {
           case 29: break;
           case 15:
             { System.out.println("Bool const"+ yytext()); 
-  Yytoken token = new Yytoken(sym.CONST, yytext(), yyline, yycolumn);
+  Symbol token = new Symbol(sym.CONST, yytext(), yyline, yycolumn);
   // token.value = {
   //   tip: bool,
   //   value: parse

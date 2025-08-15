@@ -5,18 +5,14 @@
  * For more details on building Java & JVM projects, please refer to https://docs.gradle.org/9.0.0/userguide/building_java_projects.html in the Gradle documentation.
  */
 
+// Apply the application plugin to add support for building a CLI application in Java.
 plugins {
-    // Apply the application plugin to add support for building a CLI application in Java.
     application
 }
 
 // Use Maven Central for resolving dependencies.
 repositories {
     mavenCentral()
-}
-
-dependencies {
-    implementation(files("libs/jcup_runtime.jar"))
 }
 
 java {

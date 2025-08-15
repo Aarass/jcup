@@ -1,5 +1,1 @@
-#! /bin/bash
-
-JCUP_HOME="/home/aaras/fax/java_cup/"
-
-java -classpath $JCUP_HOME java_cup.Main spec.cup
+java -classpath "/home/aaras/java_cup/" java_cup.Main -parser Parser ./spec.cup
