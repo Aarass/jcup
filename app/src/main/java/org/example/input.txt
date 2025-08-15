@@ -1,0 +1,5 @@
+program {
+  a: int;
+  a = b
+} end
+
