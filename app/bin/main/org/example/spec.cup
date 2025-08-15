@@ -1,0 +1,77 @@
+package org.example;
+
+import java_cup.runtime.*;
+
+terminal PROGRAM, END, LEFTCRLBRAC, RIGHTCRLBRAC, ID, COLON, SEMICOLON, INT, FLOAT, CHAR, LEFTPAR, RIGHTPAR, ARROW, ASSIGN, CONST, COMMA;
+
+nonterminal Program, Block, Declarations, Declaration, VariableDeclaration, Type, FunctionDeclaration, Parameters, Parameter, Statements, Assignment, Expression, FunctionCall, ArgumentsList;
+
+Program ::= PROGRAM Block END
+  {: System.out.println("Prepoznat Program"); :};
+
+Block ::= LEFTCRLBRAC Declarations Statements RIGHTCRLBRAC
+  {: System.out.println("Prepoznat Block"); :};
+
+Declarations ::= Declarations Declaration
+    {: System.out.println("Prepoznat Declarations"); :}
+  | Declaration 
+    {: System.out.println("Prepoznat Declarations"); :}
+  ;
+
+Declaration ::= VariableDeclaration
+    {: System.out.println("Prepoznat Declaration"); :}
+  | FunctionDeclaration
+    {: System.out.println("Prepoznat Declaration"); :}
+  ;
+
+VariableDeclaration ::= ID COLON Type SEMICOLON
+  {: System.out.println("Prepoznat VariableDeclaration"); :};
+
+Type ::= INT
+    {: System.out.println("Prepoznat Type"); :}
+  | FLOAT
+    {: System.out.println("Prepoznat Type"); :}
+  | CHAR
+    {: System.out.println("Prepoznat Type"); :}
+  ;
+FunctionDeclaration ::= ID LEFTPAR Parameters RIGHTPAR ARROW Expression SEMICOLON
+  {: System.out.println("Prepoznat FunctionDeclaration"); :};
+
+Parameters ::= Parameters COMMA Parameter
+    {: System.out.println("Prepoznat Parameters"); :}
+  | Parameter
+    {: System.out.println("Prepoznat Parameters"); :}
+  ;
+
+Parameter ::= ID COLON Type
+    {: System.out.println("Prepoznat Parameter"); :}
+  | ID COLON Type ASSIGN CONST 
+    {: System.out.println("Prepoznat Parameter"); :}
+  ;
+
+Statements ::= Statements SEMICOLON Assignment
+    {: System.out.println("Prepoznat Statements"); :}
+  | Assignment
+    {: System.out.println("Prepoznat Statements"); :}
+  ;
+
+Assignment ::= ID ASSIGN Expression
+  {: System.out.println("Prepoznat Assignment"); :};
+
+Expression ::= CONST
+    {: System.out.println("Prepoznat Expression"); :}
+  | ID
+    {: System.out.println("Prepoznat Expression"); :}
+  | FunctionCall
+    {: System.out.println("Prepoznat Expression"); :}
+  ;
+
+FunctionCall ::= ID LEFTPAR ArgumentsList RIGHTPAR
+  {: System.out.println("Prepoznat FunctionCall"); :};
+
+ArgumentsList ::= ArgumentsList COMMA Expression
+    {: System.out.println("Prepoznat ArgumentsList"); :}
+  | Expression
+    {: System.out.println("Prepoznat ArgumentsList"); :}
+  ;
+

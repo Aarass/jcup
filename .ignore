@@ -1,0 +1,3 @@
+*test[^i]*
+*.class
+*bin*
